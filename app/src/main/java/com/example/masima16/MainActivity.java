@@ -1,5 +1,6 @@
 package com.example.masima16;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.ContextMenu;
 import android.view.MenuItem;
@@ -80,6 +81,7 @@ public class MainActivity extends AppCompatActivity {
      * @param item the selected context menu item
      * @return {@code true} if the action was handled, otherwise delegates to super
      */
+    @SuppressLint("SetTextI18n")
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
         String s1 = startNum.getText().toString().trim();
