@@ -1,6 +1,5 @@
 package com.example.masima16;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.ContextMenu;
 import android.view.MenuItem;
@@ -12,25 +11,25 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 /**
- * מחשבון פשוט עם תפריט הקשר בלחיצה ארוכה על שדה התוצאה.
+ * Simple calculator activity with a context menu triggered by a long press on the result view.
  */
 public class MainActivity extends AppCompatActivity {
 
-    private static final int OP_PLUS = 1;
-    private static final int OP_MINUS = 2;
-    private static final int OP_MUL = 3;
-    private static final int OP_DIV = 4;
+    private final int Plus = 1;
+    private final int Minus = 2;
+    private final int Multiple = 3;
+    private final int Divide = 4;
 
     private EditText startNum;
     private EditText step;
     private TextView result;
 
     /**
-     * מאתחל את השדות ורושם את שדה התוצאה לתפריט הקשר.
+     * Initializes the views, registers the result view for a context menu,
+     * and restores the saved result text if available.
      *
-     * @param savedInstanceState מצב שמור של המסך
+     * @param savedInstanceState previously saved instance state, or {@code null}
      */
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -48,9 +47,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * שומר את טקסט התוצאה בעת סיבוב מסך.
+     * Saves the current result text across configuration changes such as screen rotation.
      *
-     * @param outState אובייקט לשמירת נתונים
+     * @param outState bundle used to store instance state data
      */
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
@@ -59,27 +58,27 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * יוצר את תפריט ההקשר עם ארבע פעולות החשבון.
+     * Creates the context menu with the four basic arithmetic operations.
      *
-     * @param menu תפריט ההקשר
-     * @param v הרכיב שנלחץ לחיצה ארוכה
-     * @param menuInfo מידע נוסף על הלחיצה
+     * @param menu     the context menu being built
+     * @param v        the view that was long-clicked
+     * @param menuInfo extra information about the triggered context menu
      */
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
-        menu.setHeaderTitle("בחר פעולה");
-        menu.add(0, OP_PLUS, 0, "+");
-        menu.add(0, OP_MINUS, 1, "-");
-        menu.add(0, OP_MUL, 2, "*");
-        menu.add(0, OP_DIV, 3, "/");
+        menu.setHeaderTitle("בחר ");
+        menu.add(0, Plus, 0, "+");
+        menu.add(0, Minus, 1, "-");
+        menu.add(0, Multiple, 2, "*");
+        menu.add(0, Divide, 3, "/");
     }
 
     /**
-     * מבצע את הפעולה שנבחרה ומציג את המספרים והתוצאה.
+     * Validates the inputs, performs the selected operation, and displays the result.
      *
-     * @param item הפריט שנבחר בתפריט
-     * @return true אם הפעולה טופלה
+     * @param item the selected context menu item
+     * @return {@code true} if the action was handled, otherwise delegates to super
      */
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
@@ -101,16 +100,16 @@ public class MainActivity extends AppCompatActivity {
         }
 
         int id = item.getItemId();
-        if (id == OP_PLUS) {
+        if (id == Plus) {
             result.setText("תוצאה: " + num1 + " + " + num2 + " = " + (num1 + num2));
             return true;
-        } else if (id == OP_MINUS) {
+        } else if (id == Minus) {
             result.setText("תוצאה: " + num1 + " - " + num2 + " = " + (num1 - num2));
             return true;
-        } else if (id == OP_MUL) {
+        } else if (id == Multiple) {
             result.setText("תוצאה: " + num1 + " * " + num2 + " = " + (num1 * num2));
             return true;
-        } else if (id == OP_DIV) {
+        } else if (id == Divide) {
             if (num2 == 0) {
                 result.setText("שגיאה: לא ניתן לחלק באפס.");
             } else {
